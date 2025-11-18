@@ -43,16 +43,19 @@
         });
     }
 
-    var docEl = document[navigator.userAgent.indexOf('Firefox') !== -1 ? 'documentElement' : 'body'],
-        noop = function() {};
+    var docEl = document[navigator.userAgent.indexOf('Firefox') !== -1 ? 'documentElement' : 'body'];
 
     var Control = {
         show: function() {
-            window.innerWidth < 760 ? docEl.classList.add('lock-size') : noop;
+            if (window.innerWidth < 760) {
+                docEl.classList.add('lock-size');
+            }
             searchPanel.classList.add('in');
         },
         hide: function() {
-            window.innerWidth < 760 ? docEl.classList.remove('lock-size') : noop;
+            if (window.innerWidth < 760) {
+                docEl.classList.remove('lock-size');
+            }
             searchPanel.classList.remove('in');
         }
     };

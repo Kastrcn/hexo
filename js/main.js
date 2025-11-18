@@ -13,12 +13,12 @@
         isMD = ua.indexOf('Mobile') !== -1 || ua.indexOf('Android') !== -1 || ua.indexOf('iPhone') !== -1 || ua.indexOf('iPad') !== -1 || ua.indexOf('KFAPWI') !== -1,
         even = isMD ? 'touchstart' : 'click',
         noop = function() {},
-        offset = function(el) {
+        offset = function getOffset(el) {
             var x = el.offsetLeft,
                 y = el.offsetTop;
 
             if (el.offsetParent) {
-                var pOfs = arguments.callee(el.offsetParent);
+                var pOfs = getOffset(el.offsetParent);
                 x += pOfs.x;
                 y += pOfs.y;
             }
@@ -31,11 +31,11 @@
         docEl = ua.indexOf('Firefox') !== -1 ? d.documentElement : body;
 
     var Blog = {
-        goTop: function() {
+        goTop: function goTop() {
             var top = docEl.scrollTop;
             if (top > 400) {
                 docEl.scrollTop = top - 400;
-                animate(arguments.callee);
+                animate(goTop);
             } else {
                 docEl.scrollTop = 0;
             }
@@ -158,7 +158,6 @@
                 searchWrap.classList.toggle('in');
             }
 
-            d.getElementById('search').addEventListener(even, toggleSearch);
             d.getElementById('search').addEventListener(even, toggleSearch);
         }
     };
